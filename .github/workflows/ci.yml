@@ -7,17 +7,23 @@ on:
 jobs:
   web:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter web lint
-      - run: pnpm --filter web build
-
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm build
   api:
     runs-on: ubuntu-latest
     steps:
@@ -27,3 +33,4 @@ jobs:
           dotnet-version: 9.0.x
       - run: dotnet build apps/api --configuration Release
       - run: dotnet test apps/api --configuration Release --no-build
+      - run: dotnet format apps/api/Celesty.slnx --verify-no-changes
