@@ -5,7 +5,9 @@
   "scripts": {
     "dev:web": "pnpm --filter web dev",
     "build:web": "pnpm --filter web build",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "preview": "pnpm --filter ./apps/web preview",
+    "deploy": "pnpm --filter ./apps/web deploy"
   },
   "devDependencies": {
     "eslint": "^9.39.5",
