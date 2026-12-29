@@ -1,5 +1,4 @@
-node_modules
 .next
-out
-build
-pnpm-lock.yaml
+.open-next
+.wrangler
+node_modules
