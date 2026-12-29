@@ -14,3 +14,5 @@
 
 pnpm install
 pnpm dev:web
+
+
